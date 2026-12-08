@@ -568,34 +568,33 @@ const HTML_PAGE = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PsychDB Search — 心理學實驗室語意搜尋引擎</title>
+  <title>PsychDB</title>
   <style>
     :root {
-      --bg-canvas: #f5f5f7;
-      --bg-card: #ffffff;
-      --bg-muted: #f2f2f7;
-      --glass-bar: rgba(255, 255, 255, 0.78);
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --text-tertiary: #86868b;
-      --accent-blue: #0071e3;
-      --accent-blue-hover: #0077ed;
-      --accent-blue-soft: rgba(0, 113, 227, 0.10);
-      --accent-green: #248a3d;
-      --accent-green-soft: rgba(52, 199, 89, 0.14);
-      --accent-purple: #8944ab;
-      --accent-orange: #c93400;
-      --accent-red: #d70015;
-      --accent-red-soft: rgba(255, 59, 48, 0.10);
-      --border-hairline: rgba(0, 0, 0, 0.08);
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.05);
-      --shadow-search: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-      --shadow-search-focus: 0 8px 32px rgba(0, 113, 227, 0.14), 0 0 0 4px rgba(0, 113, 227, 0.12);
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
-      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --bg: #ffffff;
+      --soft: #f6f8fc;
+      --bubble: #dce7fb;
+      --bubble-2: #eef3fd;
+      --bubble-line: #d6e2f8;
+      --line: #e6eaf1;
+      --ink: #141a2a;
+      --ink-2: #3b4458;
+      --muted: #5f6b80;
+      --brand: #4272cd;
+      --brand-ink: #2f5aae;
+      --amber-bar: rgba(229, 162, 60, 0.26);
+      --green: #35824f;
+      --green-bg: #e2f0e6;
+      --purple: #7d67b6;
+      --purple-bg: #ece7f6;
+      --red: #c53434;
+      --red-bg: #fdecec;
+      --shadow: 0 1px 2px rgba(20, 26, 42, 0.04), 0 12px 32px -8px rgba(20, 26, 42, 0.10);
+      --shadow-lg: 0 2px 4px rgba(20, 26, 42, 0.04), 0 26px 60px -18px rgba(47, 90, 174, 0.22);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
     }
 
     * { box-sizing: border-box; }
@@ -603,217 +602,191 @@ const HTML_PAGE = `<!DOCTYPE html>
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: var(--bg-canvas);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       scrollbar-gutter: stable;
     }
 
-    .app-shell {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
+    /* Sticky Frosted Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 58px;
-      padding: 0 24px;
+      height: 64px;
+      padding: 0 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      background: var(--glass-bar);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--line);
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
     .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #0071e3 0%, #5e5ce6 100%);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand);
       color: #fff;
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 14px;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0, 113, 227, 0.28);
+      font-size: 17px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(66, 114, 205, 0.28);
     }
-    .brand-title { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
-    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .model-select {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-hairline);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 12px;
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pill {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--ink-2);
+      font-family: var(--font);
+      font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease);
     }
-    .drawer-btn {
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-hairline);
-      background: #fff;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 150ms var(--ease-apple);
-    }
-    .drawer-btn:hover { background: var(--bg-muted); }
-    .status-pill {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 999px;
-      background: var(--accent-green-soft);
-      color: var(--accent-green);
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #34c759; }
+    .nav-pill:hover { background: var(--bubble-2); border-color: var(--bubble-line); color: var(--brand-ink); }
 
-    .container {
+    /* Centered Search Container */
+    main {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 28px 24px 40px;
+      padding: 64px 28px 72px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      align-items: center;
+      gap: 28px;
     }
 
     .search-hero {
+      width: 100%;
+      max-width: 680px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 12px 0 4px;
-      gap: 14px;
+      gap: 20px;
     }
-    .hero-headline {
+    .hero-title {
       margin: 0;
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+      font-family: var(--display);
+      font-size: clamp(30px, 4.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: var(--ink);
     }
-    .hero-headline span {
-      background: linear-gradient(90deg, #0071e3, #8944ab);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-title .hl {
+      color: var(--brand);
+      position: relative;
+      display: inline-block;
+      z-index: 1;
     }
-    .hero-desc {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text-secondary);
-      max-width: 620px;
+    .hero-title .hl::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      bottom: 3px;
+      height: 11px;
+      background: var(--amber-bar);
+      border-radius: 4px;
+      z-index: -1;
     }
 
+    /* BotLingo-style Input Box */
     .search-wrap {
       position: relative;
       width: 100%;
-      max-width: 820px;
       z-index: 30;
     }
     .search-box {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: 999px;
-      padding: 7px 8px 7px 18px;
-      box-shadow: var(--shadow-search);
-      transition: box-shadow 180ms var(--ease-apple), border-color 180ms var(--ease-apple);
+      background: var(--soft);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 5px 5px 5px 16px;
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), background 180ms var(--ease);
     }
     .search-box:focus-within {
-      border-color: var(--accent-blue);
-      box-shadow: var(--shadow-search-focus);
+      background: var(--bg);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px rgba(66, 114, 205, 0.14);
     }
-    .search-icon { color: var(--text-tertiary); flex-shrink: 0; display: flex; }
+    .search-icon { color: var(--muted); display: flex; flex-shrink: 0; }
     .search-input {
       flex: 1;
       min-width: 0;
       border: none;
       outline: none;
       background: transparent;
-      font-family: var(--font-sans);
+      font-family: var(--font);
       font-size: 15px;
-      color: var(--text-primary);
+      color: var(--ink);
       padding: 8px 0;
     }
-    .search-input::placeholder { color: var(--text-tertiary); }
-    .kbd-hint {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-tertiary);
-      background: var(--bg-muted);
-      border-radius: 6px;
-      padding: 3px 7px;
-      flex-shrink: 0;
-    }
+    .search-input::placeholder { color: var(--muted); }
     .clear-btn {
       width: 26px;
       height: 26px;
       border-radius: 50%;
       border: none;
-      background: var(--bg-muted);
-      color: var(--text-secondary);
+      background: var(--line);
+      color: var(--ink-2);
       cursor: pointer;
       display: none;
       place-items: center;
-      font-size: 14px;
+      font-size: 13px;
       flex-shrink: 0;
     }
     .clear-btn.visible { display: grid; }
     .search-cta {
-      min-width: 124px;
-      height: 40px;
+      min-width: 84px;
+      height: 38px;
       border: none;
-      border-radius: 999px;
-      background: var(--accent-blue);
+      border-radius: 12px;
+      background: var(--brand);
       color: #fff;
-      font-family: var(--font-sans);
+      font-family: var(--font);
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
-      transition: background 150ms var(--ease-apple);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(66, 114, 205, 0.24);
+      transition: background 150ms var(--ease);
     }
-    .search-cta:hover:not(:disabled) { background: var(--accent-blue-hover); }
-    .search-cta:disabled { opacity: 0.72; cursor: not-allowed; }
+    .search-cta:hover:not(:disabled) { background: var(--brand-ink); }
+    .search-cta:disabled { opacity: 0.7; cursor: not-allowed; }
     .spinner {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.35);
       border-top-color: #fff;
@@ -823,248 +796,198 @@ const HTML_PAGE = `<!DOCTYPE html>
     .search-cta.loading .spinner { display: inline-block; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* Autocomplete Dropdown */
     .suggest-dropdown {
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
-      padding: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 6px;
       display: none;
-      max-height: 360px;
+      max-height: 310px;
       overflow-y: auto;
       text-align: left;
     }
     .suggest-dropdown.open { display: block; }
-    .suggest-section-title {
+    .suggest-label {
       font-size: 11px;
-      font-weight: 600;
-      color: var(--text-tertiary);
+      font-weight: 700;
+      color: var(--muted);
       padding: 6px 10px 4px;
-      letter-spacing: 0.03em;
     }
     .suggest-item {
       width: 100%;
       border: none;
       background: transparent;
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
       text-align: left;
-      font-family: var(--font-sans);
-      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 13.5px;
+      color: var(--ink);
     }
-    .suggest-item:hover, .suggest-item.active { background: var(--bg-muted); }
-    .suggest-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .suggest-title {
-      font-size: 13px;
-      font-weight: 500;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .suggest-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .suggest-badge.instant { background: var(--accent-green-soft); color: var(--accent-green); }
-    .suggest-badge.history { background: var(--bg-muted); color: var(--text-secondary); }
+    .suggest-item:hover, .suggest-item.active { background: var(--soft); }
+    .suggest-tag { font-size: 11px; color: var(--muted); flex-shrink: 0; }
 
-    .keyword-pills {
+    /* Prompt Chips */
+    .quick-tags {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      max-width: 860px;
     }
-    .kw-pill {
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-card);
-      color: var(--text-primary);
+    .q-tag {
+      border: 1.5px solid var(--bubble-line);
+      background: var(--bg);
+      color: var(--brand-ink);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-family: var(--font-sans);
-      font-size: 12px;
+      padding: 6px 14px;
+      font-family: var(--font);
+      font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-      transition: transform 150ms var(--ease-apple), border-color 150ms var(--ease-apple);
+      transition: background 150ms var(--ease), border-color 150ms var(--ease);
     }
-    .kw-pill:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent-blue);
-      color: var(--accent-blue);
-    }
-    .kw-cat { font-size: 10px; color: var(--text-tertiary); font-weight: 600; }
+    .q-tag:hover { background: var(--bubble-2); border-color: var(--brand); }
 
-    .bento-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .bento-kpi {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-card);
-      display: flex;
+    /* macOS-style Result Window (hidden until search) */
+    .app-window {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: none;
       flex-direction: column;
-      gap: 3px;
     }
-    .kpi-label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
-    .kpi-value { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
-    .kpi-sub { font-size: 11px; color: var(--text-tertiary); }
-    .c-blue { color: var(--accent-blue); }
-    .c-green { color: var(--accent-green); }
-    .c-purple { color: var(--accent-purple); }
-    .c-orange { color: var(--accent-orange); }
+    .app-window.visible { display: flex; }
 
-    .stage-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 18px 20px;
-      min-height: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .stage-bar {
+    .win-bar {
+      min-height: 48px;
+      padding: 8px 18px;
+      background: #fbfcfe;
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      min-height: 36px;
     }
-    .stage-meta {
+    .win-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e0e5ef;
+    }
+    .win-meta {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      color: var(--text-secondary);
+      font-size: 12.5px;
+      color: var(--muted);
     }
     .hit-badge {
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
-    .hit-badge.keyword { background: var(--accent-green-soft); color: var(--accent-green); }
-    .hit-badge.ai { background: var(--accent-blue-soft); color: var(--accent-blue); }
-    .hit-badge.cache { background: rgba(137, 68, 171, 0.12); color: var(--accent-purple); }
-    .hit-badge.sql { background: var(--bg-muted); color: var(--text-secondary); }
+    .hit-badge.keyword { background: var(--green-bg); color: var(--green); }
+    .hit-badge.ai { background: var(--bubble-2); color: var(--brand-ink); }
+    .hit-badge.cache { background: var(--purple-bg); color: var(--purple); }
+    .hit-badge.sql { background: var(--soft); color: var(--ink-2); }
 
-    .stage-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .segmented { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--bg-muted); }
+    .win-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .segmented { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
     .seg-btn {
       border: none;
       background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
+      color: var(--muted);
+      font-family: var(--font);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 8px;
+      padding: 4px 12px;
+      border-radius: 7px;
       cursor: pointer;
     }
     .seg-btn.active {
-      background: #fff;
-      color: var(--text-primary);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(20, 26, 42, 0.08);
     }
     .filter-input {
-      height: 32px;
-      width: 170px;
-      padding: 0 11px;
+      height: 30px;
+      width: 150px;
+      padding: 0 10px;
       border-radius: 9px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-muted);
-      font-family: var(--font-sans);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-family: var(--font);
       font-size: 12px;
+      color: var(--ink);
       outline: none;
     }
-    .filter-input:focus { background: #fff; border-color: var(--accent-blue); }
+    .filter-input:focus { border-color: var(--brand); }
     .ghost-btn {
-      height: 32px;
-      padding: 0 12px;
+      height: 30px;
+      padding: 0 11px;
       border-radius: 9px;
-      border: 1px solid var(--border-hairline);
-      background: #fff;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-family: var(--font);
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
     }
-    .ghost-btn:hover:not(:disabled) { background: var(--bg-muted); }
-    .ghost-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ghost-btn:hover:not(:disabled) { background: var(--soft); }
+    .ghost-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .explain-banner {
+    .win-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .explain-line {
       display: none;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--accent-blue-soft);
-      color: #004999;
       font-size: 13px;
-      line-height: 1.5;
+      color: var(--ink-2);
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 10px 14px;
     }
     .error-banner {
       display: none;
       padding: 10px 14px;
       border-radius: 12px;
-      background: var(--accent-red-soft);
-      color: var(--accent-red);
+      background: var(--red-bg);
+      color: var(--red);
       font-size: 13px;
     }
 
-    .stage-body { flex: 1; display: flex; flex-direction: column; min-height: 320px; }
-    .empty-state {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 8px;
-      padding: 40px 20px;
-      color: var(--text-secondary);
-    }
-    .empty-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: var(--bg-muted);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-    }
-
-    .skeleton-wrap { display: none; flex-direction: column; gap: 10px; padding: 8px 0; }
+    .skeleton-wrap { display: none; flex-direction: column; gap: 10px; padding: 4px 0; }
     .skel-row {
-      height: 38px;
+      height: 36px;
       border-radius: 10px;
-      background: linear-gradient(90deg, #f0f0f5 25%, #e5e5ec 50%, #f0f0f5 75%);
+      background: linear-gradient(90deg, #f3f6fb 25%, #e8eef8 50%, #f3f6fb 75%);
       background-size: 200% 100%;
       animation: shimmer 1.3s infinite linear;
     }
@@ -1074,7 +997,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       display: none;
       overflow: auto;
       max-height: 460px;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--line);
       border-radius: 14px;
     }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -1082,56 +1005,56 @@ const HTML_PAGE = `<!DOCTYPE html>
       position: sticky;
       top: 0;
       z-index: 2;
-      background: #fafafa;
-      color: var(--text-secondary);
+      background: var(--soft);
+      color: var(--ink-2);
       font-weight: 600;
       text-align: left;
       padding: 10px 12px;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--line);
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
     }
-    thead th:hover { color: var(--text-primary); }
     tbody td {
       padding: 9px 12px;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--line);
       white-space: nowrap;
       max-width: 280px;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    tbody tr:hover { background: #f8f9fc; }
+    tbody tr:hover { background: #f9fbff; }
 
     .chart-wrap {
       display: none;
-      padding: 12px;
-      border: 1px solid var(--border-hairline);
+      padding: 14px;
+      border: 1px solid var(--line);
       border-radius: 14px;
-      min-height: 300px;
+      min-height: 260px;
       overflow: auto;
     }
     .sql-wrap { display: none; flex-direction: column; gap: 10px; }
     .sql-editor {
       width: 100%;
-      min-height: 170px;
-      padding: 14px;
+      min-height: 150px;
+      padding: 12px;
       border-radius: 12px;
-      border: 1px solid var(--border-hairline);
-      background: #fafafa;
-      font-family: var(--font-mono);
+      border: 1px solid var(--line);
+      background: var(--soft);
+      font-family: var(--mono);
       font-size: 13px;
       line-height: 1.55;
-      color: var(--text-primary);
+      color: var(--ink);
       resize: vertical;
       outline: none;
     }
-    .sql-editor:focus { border-color: var(--accent-blue); background: #fff; }
+    .sql-editor:focus { border-color: var(--brand); background: var(--bg); }
 
+    /* Schema Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(20, 26, 42, 0.18);
       backdrop-filter: blur(4px);
       z-index: 60;
       display: none;
@@ -1142,21 +1065,20 @@ const HTML_PAGE = `<!DOCTYPE html>
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(380px, 92vw);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(24px);
-      border-left: 1px solid var(--border-hairline);
-      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+      width: min(360px, 92vw);
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      box-shadow: -12px 0 40px rgba(20, 26, 42, 0.10);
       z-index: 70;
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 220ms var(--ease-apple);
+      transition: transform 220ms var(--ease);
     }
     .schema-drawer.open { transform: translateX(0); }
     .drawer-head {
       padding: 16px 18px;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1164,19 +1086,19 @@ const HTML_PAGE = `<!DOCTYPE html>
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
     .schema-item {
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 10px 12px;
-      background: #fff;
+      background: var(--bg);
       cursor: pointer;
     }
-    .schema-item:hover { border-color: var(--accent-blue); }
+    .schema-item:hover { border-color: var(--brand); background: var(--soft); }
     .schema-item-top {
       display: flex;
       justify-content: space-between;
@@ -1185,149 +1107,118 @@ const HTML_PAGE = `<!DOCTYPE html>
       font-weight: 600;
     }
     .schema-cols {
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--text-secondary);
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
       line-height: 1.5;
     }
 
-    @media (max-width: 820px) {
-      .bento-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-headline { font-size: 24px; }
-      .brand-sub, .kbd-hint { display: none; }
+    @media (max-width: 640px) {
+      main { padding: 36px 18px 48px; }
+      .win-dots { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header>
-      <div class="brand">
-        <div class="brand-mark">Ψ</div>
-        <div>
-          <div class="brand-title">PsychDB Search</div>
-          <div class="brand-sub">心理學實驗室語意搜尋引擎 · Cloudflare D1 & Workers AI</div>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">Ψ</div>
+      <span>PsychDB</span>
+    </div>
+    <div class="header-right">
+      <select id="modelSelect" class="nav-pill" title="邊緣推論模型">
+        <option value="@cf/qwen/qwen2.5-coder-32b-instruct">Qwen 2.5 Coder 32B</option>
+        <option value="@cf/qwen/qwen3.8-27b">Qwen 3.8 27B</option>
+        <option value="@cf/meta/llama-3.3-70b-instruct-fp8-fast">Llama 3.3 70B</option>
+      </select>
+      <button id="openSchemaBtn" class="nav-pill" type="button">資料表結構</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-hero">
+      <h1 class="hero-title">搜尋<span class="hl">心理學資料庫</span></h1>
+
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input
+            id="questionInput"
+            class="search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="輸入關鍵字或問題，例如：問卷平均分數、受試者人數…"
+          />
+          <button id="clearBtn" class="clear-btn" type="button" title="清除">×</button>
+          <button id="askBtn" class="search-cta" type="button">
+            <span class="spinner"></span>
+            <span id="askBtnLabel">搜尋</span>
+          </button>
+        </div>
+        <div id="suggestDropdown" class="suggest-dropdown" role="listbox"></div>
+      </div>
+
+      <div class="quick-tags">
+        <button class="q-tag" type="button" data-q="各實驗的受試者人數統計">受試者統計</button>
+        <button class="q-tag" type="button" data-q="各問卷平均作答分數（含反向計分）">問卷分數</button>
+        <button class="q-tag" type="button" data-q="受試者補償物品庫存與發放統計">物品庫存</button>
+        <button class="q-tag" type="button" data-q="實驗者排班場次與狀態統計">實驗排班</button>
+        <button class="q-tag" type="button" data-q="實驗室設備狀態與所在位置一覽">設備狀態</button>
+      </div>
+    </section>
+
+    <section id="stageCard" class="app-window">
+      <div class="win-bar">
+        <div class="win-left">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <div class="win-meta" id="metaBar"></div>
+        </div>
+        <div class="win-controls">
+          <div class="segmented" role="tablist">
+            <button id="tabTable" class="seg-btn active" type="button">資料表</button>
+            <button id="tabChart" class="seg-btn" type="button">圖表</button>
+            <button id="tabSql" class="seg-btn" type="button">SQL</button>
+          </div>
+          <input id="rowFilter" class="filter-input" type="text" placeholder="篩選結果…" />
+          <button id="csvBtn" class="ghost-btn" type="button" disabled>匯出</button>
         </div>
       </div>
-      <div class="header-actions">
-        <select id="modelSelect" class="model-select" title="選擇邊緣推論模型（未命中關鍵字快取時使用）">
-          <option value="@cf/qwen/qwen2.5-coder-32b-instruct">Qwen 2.5 Coder 32B</option>
-          <option value="@cf/qwen/qwen3.8-27b">Qwen 3.8 27B</option>
-          <option value="@cf/meta/llama-3.3-70b-instruct-fp8-fast">Llama 3.3 70B Fast</option>
-        </select>
-        <button id="openSchemaBtn" class="drawer-btn" type="button">資料表結構 (23)</button>
-        <div class="status-pill"><span class="status-dot"></span>搜尋索引就緒</div>
-      </div>
-    </header>
 
-    <div class="container">
-      <section class="search-hero">
-        <h1 class="hero-headline">以自然語言<span>秒搜心理學資料庫</span></h1>
-        <p class="hero-desc">內建 12 組預存關鍵字快取與領域同義詞索引，常見查詢毫秒級回應；複雜條件自動由邊緣 LLM 轉譯為唯讀 SQL。</p>
-
-        <div class="search-wrap" id="searchWrap">
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            </span>
-            <input
-              id="questionInput"
-              class="search-input"
-              type="text"
-              autocomplete="off"
-              placeholder="輸入關鍵字或問題，例如：各實驗受試者人數、問卷平均分數、庫存、排班…"
-            />
-            <span class="kbd-hint">/</span>
-            <button id="clearBtn" class="clear-btn" type="button" title="清除">×</button>
-            <button id="askBtn" class="search-cta" type="button">
-              <span class="spinner"></span>
-              <span id="askBtnLabel">搜尋</span>
-            </button>
-          </div>
-          <div id="suggestDropdown" class="suggest-dropdown" role="listbox"></div>
-        </div>
-
-        <div id="keywordPills" class="keyword-pills"></div>
-      </section>
-
-      <section class="bento-strip">
-        <div class="bento-kpi">
-          <div class="kpi-label">預存關鍵字索引</div>
-          <div class="kpi-value c-green" id="kpiKeywords">12</div>
-          <div class="kpi-sub">毫秒級直達 D1</div>
-        </div>
-        <div class="bento-kpi">
-          <div class="kpi-label">3NF 正規化資料表</div>
-          <div class="kpi-value c-blue" id="kpiTables">20</div>
-          <div class="kpi-sub">含 3 個衍生檢視表</div>
-        </div>
-        <div class="bento-kpi">
-          <div class="kpi-label">資料庫總筆數</div>
-          <div class="kpi-value c-purple" id="kpiRows">1,993</div>
-          <div class="kpi-sub">心理實驗與作答紀錄</div>
-        </div>
-        <div class="bento-kpi">
-          <div class="kpi-label">最近搜尋耗時</div>
-          <div class="kpi-value c-orange" id="kpiLatency">--</div>
-          <div class="kpi-sub" id="kpiLatencySub">等待查詢</div>
-        </div>
-      </section>
-
-      <section class="stage-card">
-        <div class="stage-bar">
-          <div class="stage-meta" id="metaBar">
-            <span>輸入關鍵字或點擊上方標籤開始搜尋</span>
-          </div>
-          <div class="stage-controls">
-            <div class="segmented" role="tablist">
-              <button id="tabTable" class="seg-btn active" type="button">資料表</button>
-              <button id="tabChart" class="seg-btn" type="button">圖表</button>
-              <button id="tabSql" class="seg-btn" type="button">SQL 語法</button>
-            </div>
-            <input id="rowFilter" class="filter-input" type="text" placeholder="在結果中篩選…" />
-            <button id="csvBtn" class="ghost-btn" type="button" disabled>匯出 CSV</button>
-          </div>
-        </div>
-
-        <div id="explanationBox" class="explain-banner"></div>
+      <div class="win-body">
+        <div id="explanationBox" class="explain-line"></div>
         <div id="errorBox" class="error-banner"></div>
 
-        <div class="stage-body">
-          <div id="emptyState" class="empty-state">
-            <div class="empty-icon">🔎</div>
-            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">準備好進行語意搜尋</div>
-            <div style="font-size:13px;max-width:460px;">在上方搜尋框輸入任何關鍵字（如「問卷分數」、「受試者性別」、「物品庫存」），系統會優先比對預存關鍵字索引，未命中時再由邊緣模型即時轉譯 SQL。</div>
-          </div>
-          <div id="skeletonWrap" class="skeleton-wrap">
-            <div class="skel-row"></div>
-            <div class="skel-row"></div>
-            <div class="skel-row"></div>
-            <div class="skel-row"></div>
-            <div class="skel-row"></div>
-          </div>
-          <div id="tableWrap" class="table-wrap"></div>
-          <div id="chartWrap" class="chart-wrap"></div>
-          <div id="sqlWrap" class="sql-wrap">
-            <textarea id="sqlEditor" class="sql-editor" spellcheck="false" placeholder="SELECT ..."></textarea>
-            <div style="display:flex;justify-content:flex-end;gap:8px;">
-              <button id="runSqlBtn" class="search-cta" style="min-width:116px;height:36px;" type="button">執行 SQL</button>
-            </div>
+        <div id="skeletonWrap" class="skeleton-wrap">
+          <div class="skel-row"></div>
+          <div class="skel-row"></div>
+          <div class="skel-row"></div>
+          <div class="skel-row"></div>
+        </div>
+        <div id="tableWrap" class="table-wrap"></div>
+        <div id="chartWrap" class="chart-wrap"></div>
+        <div id="sqlWrap" class="sql-wrap">
+          <textarea id="sqlEditor" class="sql-editor" spellcheck="false" placeholder="SELECT ..."></textarea>
+          <div style="display:flex;justify-content:flex-end;">
+            <button id="runSqlBtn" class="search-cta" style="height:34px;" type="button">執行 SQL</button>
           </div>
         </div>
-      </section>
-    </div>
-  </div>
+      </div>
+    </section>
+  </main>
 
   <div id="drawerBackdrop" class="drawer-backdrop"></div>
   <aside id="schemaDrawer" class="schema-drawer" aria-hidden="true">
     <div class="drawer-head">
       <div>
-        <div style="font-size:15px;font-weight:600;">資料庫結構瀏覽</div>
-        <div style="font-size:12px;color:var(--text-secondary);">點擊任意資料表可立即預覽前 50 筆</div>
+        <div style="font-size:15px;font-weight:700;">資料表結構</div>
+        <div id="schemaSummary" style="font-size:12px;color:var(--muted);">載入中…</div>
       </div>
       <button id="closeSchemaBtn" class="ghost-btn" type="button">關閉</button>
     </div>
     <div style="padding:10px 16px 0;">
-      <input id="schemaFilter" class="filter-input" style="width:100%;" type="text" placeholder="搜尋資料表或欄位名稱…" />
+      <input id="schemaFilter" class="filter-input" style="width:100%;" type="text" placeholder="搜尋資料表或欄位…" />
     </div>
     <div id="schemaList" class="drawer-body"></div>
   </aside>
@@ -1359,11 +1250,11 @@ const HTML_PAGE = `<!DOCTYPE html>
 
     function setLoading(on) {
       state.loading = on;
+      $("stageCard").classList.add("visible");
       $("askBtn").disabled = on;
       $("askBtn").classList.toggle("loading", on);
       $("askBtnLabel").textContent = on ? "搜尋中" : "搜尋";
       if (on) {
-        $("emptyState").style.display = "none";
         $("tableWrap").style.display = "none";
         $("chartWrap").style.display = "none";
         $("sqlWrap").style.display = "none";
@@ -1382,11 +1273,9 @@ const HTML_PAGE = `<!DOCTYPE html>
       if (state.loading) return;
 
       const hasData = state.columns.length > 0 || state.rows.length > 0 || $("sqlEditor").value.trim().length > 0;
-      $("emptyState").style.display = hasData ? "none" : "flex";
       $("tableWrap").style.display = tab === "table" && hasData ? "block" : "none";
       $("chartWrap").style.display = tab === "chart" && hasData ? "block" : "none";
       $("sqlWrap").style.display = tab === "sql" ? "flex" : "none";
-      if (tab === "sql") $("emptyState").style.display = "none";
       if (tab === "chart" && hasData) renderChart();
     }
 
@@ -1414,7 +1303,7 @@ const HTML_PAGE = `<!DOCTYPE html>
     function renderTable() {
       const wrap = $("tableWrap");
       if (!state.columns.length) {
-        wrap.innerHTML = '<div style="padding:28px;text-align:center;color:var(--text-secondary);">查詢完成，但沒有回傳資料列。</div>';
+        wrap.innerHTML = '<div style="padding:28px;text-align:center;color:var(--muted);">沒有符合條件的資料列。</div>';
         return;
       }
       const ths = state.columns
@@ -1428,7 +1317,7 @@ const HTML_PAGE = `<!DOCTYPE html>
           const tds = state.columns
             .map((c) => {
               const v = row[c];
-              return \`<td title="\${escapeHtml(v)}">\${v === null || v === undefined ? '<span style="color:var(--text-tertiary);">NULL</span>' : escapeHtml(v)}</td>\`;
+              return \`<td title="\${escapeHtml(v)}">\${v === null || v === undefined ? '<span style="color:var(--muted);">NULL</span>' : escapeHtml(v)}</td>\`;
             })
             .join("");
           return \`<tr>\${tds}</tr>\`;
@@ -1449,13 +1338,13 @@ const HTML_PAGE = `<!DOCTYPE html>
       const wrap = $("chartWrap");
       const rows = state.filteredRows;
       if (!rows.length || state.columns.length < 2) {
-        wrap.innerHTML = '<div style="padding:28px;text-align:center;color:var(--text-secondary);">需至少包含 1 個分類欄位與 1 個數值欄位才能繪製圖表。</div>';
+        wrap.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);">需至少包含 1 個分類欄位與 1 個數值欄位才能繪製圖表。</div>';
         return;
       }
       const labelCol = state.columns[0];
       const numCol = state.columns.find((c) => rows.some((r) => typeof r[c] === "number" && !Number.isNaN(r[c])));
       if (!numCol) {
-        wrap.innerHTML = '<div style="padding:28px;text-align:center;color:var(--text-secondary);">此結果集缺少數值欄位，請切換至「資料表」檢視。</div>';
+        wrap.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);">此結果集缺少數值欄位。</div>';
         return;
       }
       const top = rows.slice(0, 15);
@@ -1464,34 +1353,32 @@ const HTML_PAGE = `<!DOCTYPE html>
         const val = Number(r[numCol]) || 0;
         const pct = Math.max(2, Math.round((val / maxVal) * 100));
         return \`<div style="display:grid;grid-template-columns:180px 1fr 70px;align-items:center;gap:12px;margin-bottom:10px;">
-          <div style="font-size:12px;color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="\${escapeHtml(r[labelCol])}">\${escapeHtml(r[labelCol])}</div>
-          <div style="height:20px;background:var(--bg-muted);border-radius:999px;overflow:hidden;">
-            <div style="height:100%;width:\${pct}%;background:linear-gradient(90deg,#0071e3,#5e5ce6);border-radius:999px;"></div>
+          <div style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="\${escapeHtml(r[labelCol])}">\${escapeHtml(r[labelCol])}</div>
+          <div style="height:18px;background:var(--soft);border-radius:999px;overflow:hidden;">
+            <div style="height:100%;width:\${pct}%;background:var(--brand);border-radius:999px;"></div>
           </div>
           <div style="font-size:12px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;">\${escapeHtml(val)}</div>
         </div>\`;
       }).join("");
-      wrap.innerHTML = \`<div style="font-size:13px;font-weight:600;margin-bottom:14px;">\${escapeHtml(labelCol)} × \${escapeHtml(numCol)}（前 \${top.length} 筆）</div>\${bars}\`;
+      wrap.innerHTML = \`<div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:12px;">\${escapeHtml(labelCol)} × \${escapeHtml(numCol)}（前 \${top.length} 筆）</div>\${bars}\`;
     }
 
     function saveHistory(q) {
       const clean = q.trim();
       if (!clean) return;
-      state.history = [clean, ...state.history.filter((x) => x !== clean)].slice(0, 8);
+      state.history = [clean, ...state.history.filter((x) => x !== clean)].slice(0, 6);
       localStorage.setItem("psychdb_search_history", JSON.stringify(state.history));
     }
 
     function renderMeta(meta, rowCount) {
       const source = meta?.source || "workers-ai";
-      let badge = '<span class="hit-badge ai">🤖 AI 語意生成</span>';
-      if (source === "keyword-index") badge = '<span class="hit-badge keyword">⚡ 預存關鍵字快取</span>';
-      else if (source === "semantic-cache") badge = '<span class="hit-badge cache">✨ 語意快取命中</span>';
-      else if (source === "direct-sql") badge = '<span class="hit-badge sql">🛠 直接執行 SQL</span>';
+      let badge = '<span class="hit-badge ai">AI 語意</span>';
+      if (source === "keyword-index") badge = '<span class="hit-badge keyword">⚡ 關鍵字索引</span>';
+      else if (source === "semantic-cache") badge = '<span class="hit-badge cache">快取命中</span>';
+      else if (source === "direct-sql") badge = '<span class="hit-badge sql">SQL</span>';
 
       const ms = meta?.duration_ms ?? 0;
-      $("kpiLatency").textContent = \`\${ms} ms\`;
-      $("kpiLatencySub").textContent = source === "keyword-index" ? "毫秒級索引直達" : (meta?.model || "已完成");
-      $("metaBar").innerHTML = \`\${badge}<span>共 <strong>\${rowCount}</strong> 筆</span><span>·</span><span>耗時 <strong>\${ms} ms</strong></span>\`;
+      $("metaBar").innerHTML = \`\${badge}<span>\${rowCount} 筆 · \${ms} ms</span>\`;
     }
 
     function applyQueryResult(data) {
@@ -1537,7 +1424,7 @@ const HTML_PAGE = `<!DOCTYPE html>
         applyQueryResult(data);
       } catch (err) {
         setLoading(false);
-        $("errorBox").textContent = "網路或伺服器錯誤：" + (err?.message || err);
+        $("errorBox").textContent = "網路錯誤：" + (err?.message || err);
         $("errorBox").style.display = "block";
       }
     }
@@ -1579,7 +1466,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "psychdb_search_result.csv";
+      a.download = "psychdb_result.csv";
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1589,9 +1476,9 @@ const HTML_PAGE = `<!DOCTYPE html>
       const dd = $("suggestDropdown");
       const matchedKw = state.keywords.filter((k) => {
         if (!q) return true;
-        return k.title.toLowerCase().includes(q) || k.keywords.some((w) => w.toLowerCase().includes(q)) || k.category.toLowerCase().includes(q);
+        return k.title.toLowerCase().includes(q) || k.keywords.some((w) => w.toLowerCase().includes(q));
       });
-      const matchedHist = state.history.filter((h) => !q || h.toLowerCase().includes(q)).slice(0, 4);
+      const matchedHist = state.history.filter((h) => !q || h.toLowerCase().includes(q)).slice(0, 3);
 
       if (!matchedKw.length && !matchedHist.length) {
         dd.classList.remove("open");
@@ -1599,12 +1486,12 @@ const HTML_PAGE = `<!DOCTYPE html>
       }
       let html = "";
       if (matchedHist.length) {
-        html += '<div class="suggest-section-title">最近搜尋</div>';
-        html += matchedHist.map((h) => \`<button class="suggest-item" type="button" data-q="\${escapeHtml(h)}"><span class="suggest-left"><span>🕘</span><span class="suggest-title">\${escapeHtml(h)}</span></span><span class="suggest-badge history">歷史紀錄</span></button>\`).join("");
+        html += '<div class="suggest-label">最近搜尋</div>';
+        html += matchedHist.map((h) => \`<button class="suggest-item" type="button" data-q="\${escapeHtml(h)}"><span>\${escapeHtml(h)}</span><span class="suggest-tag">歷史</span></button>\`).join("");
       }
       if (matchedKw.length) {
-        html += '<div class="suggest-section-title">預存關鍵字索引（毫秒直達）</div>';
-        html += matchedKw.slice(0, 7).map((k) => \`<button class="suggest-item" type="button" data-q="\${escapeHtml(k.title)}"><span class="suggest-left"><span>⚡</span><span class="suggest-title">\${escapeHtml(k.title)}</span></span><span class="suggest-badge instant">\${escapeHtml(k.category)}</span></button>\`).join("");
+        html += '<div class="suggest-label">預存關鍵字</div>';
+        html += matchedKw.slice(0, 6).map((k) => \`<button class="suggest-item" type="button" data-q="\${escapeHtml(k.title)}"><span>\${escapeHtml(k.title)}</span><span class="suggest-tag">⚡ \${escapeHtml(k.category)}</span></button>\`).join("");
       }
       dd.innerHTML = html;
       dd.classList.add("open");
@@ -1619,16 +1506,6 @@ const HTML_PAGE = `<!DOCTYPE html>
       state.suggestIndex = -1;
     }
 
-    function renderKeywordPills() {
-      const featured = state.keywords.slice(0, 8);
-      $("keywordPills").innerHTML = featured
-        .map((k) => \`<button class="kw-pill" type="button" data-q="\${escapeHtml(k.title)}"><span class="kw-cat">\${escapeHtml(k.category)}</span>\${escapeHtml(k.title)}</button>\`)
-        .join("");
-      $("keywordPills").querySelectorAll(".kw-pill").forEach((btn) => {
-        btn.addEventListener("click", () => runSearch(btn.getAttribute("data-q")));
-      });
-    }
-
     function renderSchemaList() {
       const q = $("schemaFilter").value.trim().toLowerCase();
       const filtered = state.schemaItems.filter((it) => {
@@ -1638,8 +1515,8 @@ const HTML_PAGE = `<!DOCTYPE html>
       $("schemaList").innerHTML = filtered
         .map((it) => \`<div class="schema-item" data-table="\${escapeHtml(it.name)}">
           <div class="schema-item-top">
-            <span>\${it.type === "view" ? "👁 " : "🗂 "}\${escapeHtml(it.name)}</span>
-            <span style="font-size:11px;color:var(--text-tertiary);">\${it.rowCount} 筆</span>
+            <span>\${escapeHtml(it.name)}</span>
+            <span style="font-size:11px;color:var(--muted);">\${it.rowCount} 筆</span>
           </div>
           <div class="schema-cols">\${it.columns.map((c) => escapeHtml(c.name)).join(" · ")}</div>
         </div>\`)
@@ -1668,23 +1545,21 @@ const HTML_PAGE = `<!DOCTYPE html>
         fetch("/api/keywords").then((r) => r.json()).catch(() => ({ ok: false })),
         fetch("/api/schema").then((r) => r.json()).catch(() => ({ ok: false })),
       ]);
-      if (kwRes.ok) {
-        state.keywords = kwRes.items || [];
-        $("kpiKeywords").textContent = String(state.keywords.length);
-        renderKeywordPills();
-      }
+      if (kwRes.ok) state.keywords = kwRes.items || [];
       if (schemaRes.ok) {
         state.schemaItems = schemaRes.items || [];
         const tables = state.schemaItems.filter((x) => x.type === "table");
         const views = state.schemaItems.filter((x) => x.type === "view");
         const totalRows = tables.reduce((s, x) => s + (x.rowCount || 0), 0);
-        $("kpiTables").textContent = String(tables.length);
-        $("kpiRows").textContent = totalRows.toLocaleString("en-US");
-        $("openSchemaBtn").textContent = \`資料表結構 (\${tables.length}+\${views.length})\`;
+        $("schemaSummary").textContent = \`\${tables.length} 資料表 · \${views.length} 檢視表 · \${totalRows.toLocaleString("en-US")} 筆\`;
+        $("openSchemaBtn").textContent = \`資料表 (\${tables.length + views.length})\`;
         renderSchemaList();
       }
     }
 
+    document.querySelectorAll(".q-tag").forEach((btn) => {
+      btn.addEventListener("click", () => runSearch(btn.getAttribute("data-q")));
+    });
     $("askBtn").addEventListener("click", () => runSearch());
     $("runSqlBtn").addEventListener("click", runCustomSql);
     $("csvBtn").addEventListener("click", exportCsv);
