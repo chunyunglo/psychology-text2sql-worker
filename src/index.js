@@ -571,26 +571,27 @@ const HTML_PAGE = `<!DOCTYPE html>
   <title>PsychDB</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --soft: #f6f8fc;
-      --bubble: #dce7fb;
-      --bubble-2: #eef3fd;
-      --bubble-line: #d6e2f8;
-      --line: #e6eaf1;
-      --ink: #141a2a;
-      --ink-2: #3b4458;
-      --muted: #5f6b80;
-      --brand: #4272cd;
-      --brand-ink: #2f5aae;
-      --amber-bar: rgba(229, 162, 60, 0.26);
-      --green: #35824f;
-      --green-bg: #e2f0e6;
-      --purple: #7d67b6;
-      --purple-bg: #ece7f6;
-      --red: #c53434;
-      --red-bg: #fdecec;
-      --shadow: 0 1px 2px rgba(20, 26, 42, 0.04), 0 12px 32px -8px rgba(20, 26, 42, 0.10);
-      --shadow-lg: 0 2px 4px rgba(20, 26, 42, 0.04), 0 26px 60px -18px rgba(47, 90, 174, 0.22);
+      --bg: #fcfbff;
+      --soft: #f4f0ff;
+      --bubble: #e6dcff;
+      --bubble-2: #f0eaff;
+      --bubble-line: #cbb8ff;
+      --line: #e4ddf5;
+      --ink: #120d26;
+      --ink-2: #362e54;
+      --muted: #655b85;
+      --brand: #6d28d9;
+      --brand-ink: #4c1d95;
+      --accent-grad: linear-gradient(135deg, #6d28d9 0%, #e11d48 58%, #f97316 100%);
+      --amber-bar: rgba(249, 115, 22, 0.30);
+      --green: #059669;
+      --green-bg: #d1fae5;
+      --purple: #be185d;
+      --purple-bg: #fce7f3;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --shadow: 0 2px 4px rgba(18, 13, 38, 0.05), 0 14px 36px -8px rgba(109, 40, 217, 0.14);
+      --shadow-lg: 0 2px 6px rgba(18, 13, 38, 0.05), 0 28px 64px -18px rgba(109, 40, 217, 0.26);
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       --display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
       --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -602,7 +603,9 @@ const HTML_PAGE = `<!DOCTYPE html>
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: var(--bg);
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(124, 58, 237, 0.15), rgba(225, 29, 72, 0.08) 48%, transparent 72%),
+        var(--bg);
       color: var(--ink);
       font-family: var(--font);
       line-height: 1.65;
@@ -620,7 +623,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(252, 251, 255, 0.84);
       backdrop-filter: saturate(180%) blur(16px);
       -webkit-backdrop-filter: saturate(180%) blur(16px);
       border-bottom: 1px solid var(--line);
@@ -639,13 +642,13 @@ const HTML_PAGE = `<!DOCTYPE html>
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--brand);
+      background: var(--accent-grad);
       color: #fff;
       display: grid;
       place-items: center;
       font-size: 17px;
       font-weight: 800;
-      box-shadow: 0 4px 12px rgba(66, 114, 205, 0.28);
+      box-shadow: 0 6px 18px rgba(109, 40, 217, 0.34);
     }
     .header-right {
       display: flex;
@@ -698,7 +701,10 @@ const HTML_PAGE = `<!DOCTYPE html>
       color: var(--ink);
     }
     .hero-title .hl {
-      color: var(--brand);
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       position: relative;
       display: inline-block;
       z-index: 1;
@@ -732,9 +738,9 @@ const HTML_PAGE = `<!DOCTYPE html>
       transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), background 180ms var(--ease);
     }
     .search-box:focus-within {
-      background: var(--bg);
+      background: #ffffff;
       border-color: var(--brand);
-      box-shadow: 0 0 0 4px rgba(66, 114, 205, 0.14);
+      box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.16);
     }
     .search-icon { color: var(--muted); display: flex; flex-shrink: 0; }
     .search-input {
@@ -768,7 +774,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       height: 38px;
       border: none;
       border-radius: 12px;
-      background: var(--brand);
+      background: var(--accent-grad);
       color: #fff;
       font-family: var(--font);
       font-size: 14px;
@@ -779,10 +785,10 @@ const HTML_PAGE = `<!DOCTYPE html>
       justify-content: center;
       gap: 6px;
       flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(66, 114, 205, 0.24);
-      transition: background 150ms var(--ease);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px rgba(225, 29, 72, 0.28);
+      transition: filter 150ms var(--ease), transform 150ms var(--ease);
     }
-    .search-cta:hover:not(:disabled) { background: var(--brand-ink); }
+    .search-cta:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
     .search-cta:disabled { opacity: 0.7; cursor: not-allowed; }
     .spinner {
       width: 13px;
@@ -847,23 +853,23 @@ const HTML_PAGE = `<!DOCTYPE html>
     }
     .q-tag {
       border: 1.5px solid var(--bubble-line);
-      background: var(--bg);
+      background: #ffffff;
       color: var(--brand-ink);
       border-radius: 999px;
       padding: 6px 14px;
       font-family: var(--font);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 150ms var(--ease), border-color 150ms var(--ease);
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
     }
-    .q-tag:hover { background: var(--bubble-2); border-color: var(--brand); }
+    .q-tag:hover { background: var(--bubble); border-color: var(--brand); color: var(--ink); transform: translateY(-1px); }
 
     /* macOS-style Result Window (hidden until search) */
     .app-window {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--line);
+      background: #ffffff;
+      border: 1.5px solid var(--bubble-line);
       border-radius: 22px;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
