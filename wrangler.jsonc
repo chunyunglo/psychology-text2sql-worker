@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "psychology-text2sql",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "psychology-experiment-db",
+      "database_id": "f4833541-325d-4fb3-bcfe-63505c33d860"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}

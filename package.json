@@ -1,0 +1,14 @@
+{
+  "name": "psychology-text2sql-worker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute psychology-experiment-db --remote --file=sql/d1_schema.sql",
+    "db:seed": "wrangler d1 execute psychology-experiment-db --remote --file=sql/d1_seed.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}
